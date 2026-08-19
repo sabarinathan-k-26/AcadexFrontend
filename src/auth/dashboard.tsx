@@ -32,6 +32,69 @@ function DashboardScreen() {
         },
     ];
 
+    const staffList = [
+        {
+            id: 1,
+            name: "Sarah Jenkins",
+            role: "Senior Software Engineer",
+            department: "Engineering",
+            email: "sarah.j@projecta.com",
+            rating: "4.9",
+            tasksCompleted: 142,
+            status: "Active",
+            avatarColor: "#7C3AED",
+            initials: "SJ"
+        },
+        {
+            id: 2,
+            name: "Michael Vance",
+            role: "UI/UX Product Designer",
+            department: "Design",
+            email: "michael.v@projecta.com",
+            rating: "4.8",
+            tasksCompleted: 118,
+            status: "Active",
+            avatarColor: "#2563EB",
+            initials: "MV"
+        },
+        {
+            id: 3,
+            name: "Elena Rostova",
+            role: "Lead Systems Architect",
+            department: "DevOps",
+            email: "elena.r@projecta.com",
+            rating: "5.0",
+            tasksCompleted: 156,
+            status: "Active",
+            avatarColor: "#059669",
+            initials: "ER"
+        },
+        {
+            id: 4,
+            name: "David Kim",
+            role: "Frontend Developer",
+            department: "Engineering",
+            email: "david.k@projecta.com",
+            rating: "4.7",
+            tasksCompleted: 98,
+            status: "Active",
+            avatarColor: "#D97706",
+            initials: "DK"
+        },
+        {
+            id: 5,
+            name: "Jessica Taylor",
+            role: "QA Engineering Lead",
+            department: "Testing",
+            email: "jessica.t@projecta.com",
+            rating: "4.9",
+            tasksCompleted: 134,
+            status: "On Leave",
+            avatarColor: "#DB2777",
+            initials: "JT"
+        }
+    ];
+
     return (
         <div className="dashboard-layout">
             {/* Side Navigation Menu */}
@@ -62,7 +125,7 @@ function DashboardScreen() {
                     </div>
                 </header>
 
-                {/* Main Tab Content */}
+                {/* Dashboard Main Tab Content */}
                 {activeTab === "dashboard" && (
                     <>
                         {/* Stats Metrics Cards */}
@@ -78,6 +141,63 @@ function DashboardScreen() {
                                     </div>
                                 </div>
                             ))}
+                        </section>
+
+                        {/* Best Staff List Section */}
+                        <section className="bestStaff-layout">
+                            <div className="bestStaff-header">
+                                <h2 className="bestStaff-title">
+                                    <span>Top Performing Staff</span>
+                                </h2>
+                            </div>
+
+                            <div className="staff-table-wrapper">
+                                <table className="staff-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Staff Member</th>
+                                            <th>Role & Department</th>
+                                            <th>Rating</th>
+                                            <th>Tasks Done</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {staffList.map((staff) => (
+                                            <tr key={staff.id}>
+                                                <td>
+                                                    <div className="staff-user-cell">
+                                                        <div className="staff-avatar-circle" style={{ backgroundColor: staff.avatarColor }}>
+                                                            {staff.initials}
+                                                        </div>
+                                                        <div className="staff-user-info">
+                                                            <span className="staff-user-name">{staff.name}</span>
+                                                            <span className="staff-user-email">{staff.email}</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <span className="staff-role-badge">{staff.role} ({staff.department})</span>
+                                                </td>
+                                                <td>
+                                                    <span className="staff-rating-badge">
+                                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="#FBBF24" stroke="none">
+                                                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                                                        </svg>
+                                                        {staff.rating}
+                                                    </span>
+                                                </td>
+                                                <td>{staff.tasksCompleted}</td>
+                                                <td>
+                                                    <span className={`staff-status-pill ${staff.status.toLowerCase().replace(" ", "-")}`}>
+                                                        {staff.status}
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
                         </section>
                     </>
                 )}
