@@ -403,7 +403,7 @@
 .staff-table-wrapper {
   overflow-x: auto;
   overflow-y: auto;
-  max-height: 360px;
+  max-height: 620px;
   width: 100%;
   border-radius: 12px;
 }

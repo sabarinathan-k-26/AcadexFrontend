@@ -1,6 +1,6 @@
 import { useState } from "react";
-import SidemenuScreen from "./sideMenu";
-import "./dashboard.css";
+import SideMenuScreen from "./sideMenu";
+import './dashboard.css';
 
 function DashboardScreen() {
     const [activeTab, setActiveTab] = useState("dashboard");
@@ -30,6 +30,18 @@ function DashboardScreen() {
                 </svg>
             )
         },
+        {
+            title: "In-Active Staff",
+            value: "29",
+            icon: (
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+            )
+        }
     ];
 
     const staffList = [
@@ -92,13 +104,61 @@ function DashboardScreen() {
             status: "On Leave",
             avatarColor: "#DB2777",
             initials: "JT"
+        },
+        {
+            id: 6,
+            name: "Jes",
+            role: "QA Engineering",
+            department: "Testing",
+            email: "jes.t@projecta.com",
+            rating: "4.9",
+            tasksCompleted: 139,
+            status: "On Leave",
+            avatarColor: "#DB2777",
+            initials: "JT"
+        },
+        {
+            id: 7,
+            name: "Kim",
+            role: "Frontend Developer",
+            department: "Engineering",
+            email: "kim.k@projecta.com",
+            rating: "4.7",
+            tasksCompleted: 93,
+            status: "Active",
+            avatarColor: "#D97706",
+            initials: "DK"
+        },
+        {
+            id: 8,
+            name: "leon",
+            role: "Backend Developer",
+            department: "Engineering",
+            email: "leon.k@projecta.com",
+            rating: "4.7",
+            tasksCompleted: 83,
+            status: "Active",
+            avatarColor: "#D97706",
+            initials: "DK"
+        },
+        {
+            id: 9,
+            name: "angilya",
+            role: "Backend Developer",
+            department: "Engineering",
+            email: "leon.k@projecta.com",
+            rating: "4.7",
+            tasksCompleted: 83,
+            status: "Active",
+            avatarColor: "#D97706",
+            initials: "DK"
         }
     ];
 
+
     return (
         <div className="dashboard-layout">
-            {/* Side Navigation Menu */}
-            <SidemenuScreen activeTab={activeTab} setActiveTab={setActiveTab} />
+            <SideMenuScreen activeTab={activeTab} setActiveTab={setActiveTab} />
 
             {/* Main Content Area */}
             <main className="dashboard-main-content">
