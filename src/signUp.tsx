@@ -56,11 +56,23 @@ function SignUpScreen() {
     const handleSubmitData = async () => {
         const UserData = signUpData;
 
-        const UserCreateApi = await axios.post(`${API_URL}/api/Create`, UserData);
+        console.log(`${API_URL}/api/register`);
 
-        if (UserCreateApi.status === 200) {
-            console.log('userCreateApi', UserCreateApi.data);
-            navigate("/");
+        try {
+            const UserCreateApi = await axios.post(`${API_URL}/api/register`, UserData,
+                {
+                    auth: {
+                        username: "user",
+                        password: "cb58f7ca-84ec-400e-84c1-ccbab973ae62",
+                    },
+                });
+
+            if (UserCreateApi.status === 200 || UserCreateApi.status === 201) {
+                console.log('userCreateApi', UserCreateApi.data);
+                navigate("/");
+            }
+        } catch (error) {
+            console.error('Register request failed:', error);
         }
     }
 

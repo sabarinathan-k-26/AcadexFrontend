@@ -1,9 +1,19 @@
-import { useState } from "react";
 import SideMenuScreen from "./sideMenu";
-import './dashboard.css';
+import '../styles/dashboard.css';
+import { useLocation, useNavigate } from "react-router-dom";
+import StaffDetailsScreen from "./staffDetails";
+
+const VALID_TABS = new Set(["dashboard", "staffDetails", "staffAttendance", "settings"]);
 
 function DashboardScreen() {
-    const [activeTab, setActiveTab] = useState("dashboard");
+    const location = useLocation();
+    const navigate = useNavigate();
+
+    const currentPath = location.pathname.replace("/", "");
+    const activeTab = VALID_TABS.has(currentPath) ? currentPath : "dashboard";
+    const setActiveTab = (tab: string) => {
+        navigate(`/${tab}`);
+    };
 
     const stats = [
         {
@@ -125,7 +135,7 @@ function DashboardScreen() {
             email: "kim.k@projecta.com",
             rating: "4.7",
             tasksCompleted: 93,
-            status: "Active",
+            status: "On Leave",
             avatarColor: "#D97706",
             initials: "DK"
         },
@@ -137,7 +147,7 @@ function DashboardScreen() {
             email: "leon.k@projecta.com",
             rating: "4.7",
             tasksCompleted: 83,
-            status: "Active",
+            status: "On Leave",
             avatarColor: "#D97706",
             initials: "DK"
         },
@@ -149,7 +159,7 @@ function DashboardScreen() {
             email: "leon.k@projecta.com",
             rating: "4.7",
             tasksCompleted: 83,
-            status: "Active",
+            status: "On Leave",
             avatarColor: "#D97706",
             initials: "DK"
         }
@@ -163,27 +173,33 @@ function DashboardScreen() {
             {/* Main Content Area */}
             <main className="dashboard-main-content">
                 {/* Header Top Bar */}
-                <header className="dashboard-header">
-                    <div className="header-left">
-                        <h1 className="dash-title">
-                            {activeTab === "dashboard" && "Dashboard"}
-                            {activeTab === "staffDetails" && "Staff Details"}
-                            {activeTab === "staffAttendance" && "Staff Attendance"}
-                            {activeTab === "settings" && "Settings"}
-                        </h1>
-                        <p className="dash-subtitle">Welcome back! Here is what's happening with your workspace today.</p>
-                    </div>
+                {activeTab !== "staffDetails" && (
+                    <header className="dashboard-header">
+                        <div className="header-left">
+                            <h1 className="dash-title">
+                                {activeTab === "dashboard" && "Dashboard"}
+                                {activeTab === "staffAttendance" && "Staff Attendance"}
+                                {activeTab === "settings" && "Settings"}
+                            </h1>
+                            {activeTab === "dashboard" && (
+                                <p className="dash-subtitle">Welcome back! Here is what's happening with your workspace today.</p>
+                            )}
+                        </div>
+                        {activeTab === "dashboard" && (
+                            <div className="header-actions">
+                                <button className="icon-badge-btn" title="Notifications">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                                        <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                                    </svg>
+                                    <span className="dot-indicator" />
+                                </button>
+                            </div>
+                        )}
+                    </header>
+                )}
 
-                    <div className="header-actions">
-                        <button className="icon-badge-btn" title="Notifications">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-                                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-                            </svg>
-                            <span className="dot-indicator" />
-                        </button>
-                    </div>
-                </header>
+                {activeTab === "staffDetails" && <StaffDetailsScreen />}
 
                 {/* Dashboard Main Tab Content */}
                 {activeTab === "dashboard" && (
