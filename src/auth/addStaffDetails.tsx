@@ -5,10 +5,10 @@ import { API_URL } from '../../component/const.tsx';
 import '../styles/staffDetails.css';
 
 interface StaffFormData {
-    employeeId: string;
-    name: string;
-    email: string;
-    phone: string;
+    staffId: string;
+    fullName: string;
+    emailAddress: string;
+    phoneNumber: string;
     dateOfBirth: string;
     gender: string;
     bloodGroup: string;
@@ -16,26 +16,26 @@ interface StaffFormData {
     city: string;
     state: string;
     pincode: string;
-    staffType: string;
-    position: string;
-    section: string;
-    qualification: string;
-    experienceYears: string;
-    assignedSubjects: string;
+    staffCategory: string;
+    designation: string;
+    department: string;
+    highestQualification: string;
+    experience: string;
+    subjects: string;
     employmentType: string;
-    joiningDate: string;
-    salary: string;
     status: string;
-    emergencyContactName: string;
-    emergencyContactRelation: string;
-    emergencyContactPhone: string;
+    dateOfJoining: string;
+    salary: string;
+    contactName: string;
+    relationShip: string;
+    contactPhone: string;
 }
 
 const INITIAL_FORM_DATA: StaffFormData = {
-    employeeId: '',
-    name: '',
-    email: '',
-    phone: '',
+    staffId: '',
+    fullName: '',
+    emailAddress: '',
+    phoneNumber: '',
     dateOfBirth: '',
     gender: '',
     bloodGroup: '',
@@ -43,19 +43,19 @@ const INITIAL_FORM_DATA: StaffFormData = {
     city: '',
     state: '',
     pincode: '',
-    staffType: 'Teaching',
-    position: '',
-    section: '',
-    qualification: '',
-    experienceYears: '',
-    assignedSubjects: '',
+    staffCategory: 'Teaching',
+    designation: '',
+    department: '',
+    highestQualification: '',
+    experience: '',
+    subjects: '',
     employmentType: 'Full-Time',
-    joiningDate: '',
-    salary: '',
     status: 'Active',
-    emergencyContactName: '',
-    emergencyContactRelation: '',
-    emergencyContactPhone: '',
+    dateOfJoining: '',
+    salary: '',
+    contactName: '',
+    relationShip: '',
+    contactPhone: '',
 };
 
 const DESIGNATIONS = [
@@ -115,12 +115,6 @@ function AddStaffDetails() {
         if (successMessage) setSuccessMessage('');
     };
 
-    const handleReset = () => {
-        setStaffData(INITIAL_FORM_DATA);
-        setErrorMessage('');
-        setSuccessMessage('');
-    };
-
     const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setErrorMessage('');
@@ -128,7 +122,13 @@ function AddStaffDetails() {
         setSubmitting(true);
 
         try {
-            const response = await axios.post(`${API_URL}/api/AddStaffDetails`, staffData);
+            const response = await axios.post(`${API_URL}/staff/addStaffDetails`, staffData, {
+                auth: {
+                    username: "joyboy",
+                    password: "joyboy",
+                },
+            });
+
 
             if (response.status === 200 || response.status === 201) {
                 setSuccessMessage('Staff member added successfully.');
@@ -174,14 +174,14 @@ function AddStaffDetails() {
                         <h2 className="form-section-title">Personal Information</h2>
                         <div className="form-grid">
                             <div className="form-field">
-                                <label htmlFor="name">
+                                <label htmlFor="fullName">
                                     Full Name<span className="required-mark">*</span>
                                 </label>
                                 <input
-                                    id="name"
-                                    name="name"
+                                    id="fullName"
+                                    name="fullName"
                                     type="text"
-                                    value={staffData.name}
+                                    value={staffData.fullName}
                                     onChange={handleChange}
                                     placeholder="e.g. Dr. Priya Sharma"
                                     required
@@ -189,14 +189,14 @@ function AddStaffDetails() {
                             </div>
 
                             <div className="form-field">
-                                <label htmlFor="email">
+                                <label htmlFor="emailAddress">
                                     Email Address<span className="required-mark">*</span>
                                 </label>
                                 <input
-                                    id="email"
-                                    name="email"
+                                    id="emailAddress"
+                                    name="emailAddress"
                                     type="email"
-                                    value={staffData.email}
+                                    value={staffData.emailAddress}
                                     onChange={handleChange}
                                     placeholder="name@school.edu"
                                     required
@@ -204,14 +204,14 @@ function AddStaffDetails() {
                             </div>
 
                             <div className="form-field">
-                                <label htmlFor="phone">
+                                <label htmlFor="phoneNumber">
                                     Phone Number<span className="required-mark">*</span>
                                 </label>
                                 <input
-                                    id="phone"
-                                    name="phone"
+                                    id="phoneNumber"
+                                    name="phoneNumber"
                                     type="tel"
-                                    value={staffData.phone}
+                                    value={staffData.phoneNumber}
                                     onChange={handleChange}
                                     placeholder="+91 98765 43210"
                                     required
@@ -322,24 +322,24 @@ function AddStaffDetails() {
                         <h2 className="form-section-title">Academic & Staff Information</h2>
                         <div className="form-grid">
                             <div className="form-field">
-                                <label htmlFor="employeeId">Staff ID</label>
+                                <label htmlFor="staffId">Staff ID</label>
                                 <input
-                                    id="employeeId"
-                                    name="employeeId"
+                                    id="staffId"
+                                    name="staffId"
                                     type="text"
-                                    value={staffData.employeeId}
+                                    value={staffData.staffId}
                                     disabled
                                 />
                             </div>
 
                             <div className="form-field">
-                                <label htmlFor="staffType">
+                                <label htmlFor="staffCategory">
                                     Staff Category<span className="required-mark">*</span>
                                 </label>
                                 <select
-                                    id="staffType"
-                                    name="staffType"
-                                    value={staffData.staffType}
+                                    id="staffCategory"
+                                    name="staffCategory"
+                                    value={staffData.staffCategory}
                                     onChange={handleChange}
                                     required
                                 >
@@ -350,13 +350,13 @@ function AddStaffDetails() {
                             </div>
 
                             <div className="form-field">
-                                <label htmlFor="position">
+                                <label htmlFor="designation">
                                     Designation / Role<span className="required-mark">*</span>
                                 </label>
                                 <select
-                                    id="position"
-                                    name="position"
-                                    value={staffData.position}
+                                    id="designation"
+                                    name="designation"
+                                    value={staffData.designation}
                                     onChange={handleChange}
                                     required
                                 >
@@ -368,13 +368,13 @@ function AddStaffDetails() {
                             </div>
 
                             <div className="form-field">
-                                <label htmlFor="section">
+                                <label htmlFor="department">
                                     Department / Section<span className="required-mark">*</span>
                                 </label>
                                 <select
-                                    id="section"
-                                    name="section"
-                                    value={staffData.section}
+                                    id="department"
+                                    name="department"
+                                    value={staffData.department}
                                     onChange={handleChange}
                                     required
                                 >
@@ -386,39 +386,39 @@ function AddStaffDetails() {
                             </div>
 
                             <div className="form-field">
-                                <label htmlFor="qualification">Highest Qualification</label>
+                                <label htmlFor="highestQualification">Highest Qualification</label>
                                 <input
-                                    id="qualification"
-                                    name="qualification"
+                                    id="highestQualification"
+                                    name="highestQualification"
                                     type="text"
-                                    value={staffData.qualification}
+                                    value={staffData.highestQualification}
                                     onChange={handleChange}
                                     placeholder="e.g. M.Sc., B.Ed. / Ph.D."
                                 />
                             </div>
 
                             <div className="form-field">
-                                <label htmlFor="experienceYears">Experience (Years)</label>
+                                <label htmlFor="experience">Experience (Years)</label>
                                 <input
-                                    id="experienceYears"
-                                    name="experienceYears"
+                                    id="experience"
+                                    name="experience"
                                     type="number"
                                     min="0"
                                     max="60"
                                     step="0.5"
-                                    value={staffData.experienceYears}
+                                    value={staffData.experience}
                                     onChange={handleChange}
                                     placeholder="e.g. 5"
                                 />
                             </div>
 
                             <div className="form-field full-width">
-                                <label htmlFor="assignedSubjects">Subjects / Classes Assigned</label>
+                                <label htmlFor="subjects">Subjects / Classes Assigned</label>
                                 <input
-                                    id="assignedSubjects"
-                                    name="assignedSubjects"
+                                    id="subjects"
+                                    name="subjects"
                                     type="text"
-                                    value={staffData.assignedSubjects}
+                                    value={staffData.subjects}
                                     onChange={handleChange}
                                     placeholder="e.g. Grade 10 Physics, B.Sc. CS - DBMS"
                                 />
@@ -457,12 +457,12 @@ function AddStaffDetails() {
                             </div>
 
                             <div className="form-field">
-                                <label htmlFor="joiningDate">Date of Joining</label>
+                                <label htmlFor="dateOfJoining">Date of Joining</label>
                                 <input
-                                    id="joiningDate"
-                                    name="joiningDate"
+                                    id="dateOfJoining"
+                                    name="dateOfJoining"
                                     type="date"
-                                    value={staffData.joiningDate}
+                                    value={staffData.dateOfJoining}
                                     onChange={handleChange}
                                 />
                             </div>
@@ -487,36 +487,36 @@ function AddStaffDetails() {
                         <h2 className="form-section-title">Emergency Contact</h2>
                         <div className="form-grid">
                             <div className="form-field">
-                                <label htmlFor="emergencyContactName">Contact Name</label>
+                                <label htmlFor="contactName">Contact Name</label>
                                 <input
-                                    id="emergencyContactName"
-                                    name="emergencyContactName"
+                                    id="contactName"
+                                    name="contactName"
                                     type="text"
-                                    value={staffData.emergencyContactName}
+                                    value={staffData.contactName}
                                     onChange={handleChange}
                                     placeholder="Enter contact name"
                                 />
                             </div>
 
                             <div className="form-field">
-                                <label htmlFor="emergencyContactRelation">Relationship</label>
+                                <label htmlFor="relationShip">Relationship</label>
                                 <input
-                                    id="emergencyContactRelation"
-                                    name="emergencyContactRelation"
+                                    id="relationShip"
+                                    name="relationShip"
                                     type="text"
-                                    value={staffData.emergencyContactRelation}
+                                    value={staffData.relationShip}
                                     onChange={handleChange}
                                     placeholder="e.g. Spouse, Parent, Sibling"
                                 />
                             </div>
 
                             <div className="form-field">
-                                <label htmlFor="emergencyContactPhone">Contact Phone</label>
+                                <label htmlFor="contactPhone">Contact Phone</label>
                                 <input
-                                    id="emergencyContactPhone"
-                                    name="emergencyContactPhone"
+                                    id="contactPhone"
+                                    name="contactPhone"
                                     type="tel"
-                                    value={staffData.emergencyContactPhone}
+                                    value={staffData.contactPhone}
                                     onChange={handleChange}
                                     placeholder="+91 98765 43210"
                                 />
@@ -525,14 +525,6 @@ function AddStaffDetails() {
                     </section>
 
                     <div className="form-actions">
-                        <button
-                            type="button"
-                            className="btn-secondary"
-                            onClick={handleReset}
-                            disabled={submitting}
-                        >
-                            Reset
-                        </button>
                         <button
                             type="button"
                             className="btn-secondary"

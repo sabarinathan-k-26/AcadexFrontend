@@ -62,8 +62,8 @@ function SignUpScreen() {
             const UserCreateApi = await axios.post(`${API_URL}/api/register`, UserData,
                 {
                     auth: {
-                        username: "user",
-                        password: "cb58f7ca-84ec-400e-84c1-ccbab973ae62",
+                        username: "joyboy",
+                        password: "joyboy",
                     },
                 });
 
