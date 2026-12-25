@@ -1,55 +1,62 @@
 import { useNavigate } from 'react-router-dom';
-// import axios from 'axios';
-// import { API_URL } from '../../component/const.tsx';
 import '../styles/staffDetails.css';
+import { useEffect, useState } from 'react';
+import { API_URL } from '../../component/const';
+import axios from 'axios';
 
 interface StaffMember {
-    id: number;
-    name: string;
-    email: string;
-    phone: string;
-    staffType: string;
-    position: string;
-    section: string;
+    staffId: string;
+    fullName: string;
+    emailAddress: string;
+    phoneNumber: string;
+    staffCategory: string;
+    designation: string;
+    department: string;
     status: string;
 }
-
-const SAMPLE_STAFF: StaffMember[] = [
-    {
-        id: 1,
-        name: 'Dr. Priya Sharma',
-        email: 'priya.sharma@school.edu',
-        phone: '+91 98765 43210',
-        staffType: 'Teaching',
-        position: 'Assistant Professor',
-        section: 'Computer Science',
-        status: 'Active',
-    },
-    {
-        id: 2,
-        name: 'Arun Kumar',
-        email: 'arun.kumar@school.edu',
-        phone: '+91 98401 22334',
-        staffType: 'Teaching',
-        position: 'Senior Teacher',
-        section: 'Mathematics',
-        status: 'On Leave',
-    },
-    {
-        id: 3,
-        name: 'Meena Nair',
-        email: 'meena.nair@school.edu',
-        phone: '+91 94440 55667',
-        staffType: 'Non-Teaching',
-        position: 'Librarian',
-        section: 'Library',
-        status: 'Active',
-    },
-];
 
 function StaffDetailsScreen() {
 
     const navigate = useNavigate();
+    const [staffList, setStaffList] = useState<StaffMember[]>([]);
+
+    useEffect(() => {
+        fetchStaffDetails();
+    }, []);
+
+    const fetchStaffDetails = async () => {
+        try {
+            const resp = await axios.get<StaffMember[]>(`${API_URL}/staff/getStaffDetails`, {
+                auth: {
+                    username: "joyboy",
+                    password: "joyboy",
+                },
+            });
+
+            setStaffList(Array.isArray(resp.data) ? resp.data : []);
+        } catch (error) {
+            console.error("Failed to fetch staff details:", error);
+        }
+    };
+
+    const onPraticularstaff = async (staffId: string) => {
+        try {
+            console.log("staff id number or string ", staffId);
+            const partiresponse = await axios.get(`${API_URL}/staff/particularStaff/${staffId}`, {
+                auth: {
+                    username: "joyboy",
+                    password: "joyboy",
+                },
+            });
+
+            if (partiresponse.status === 200 && partiresponse.data) {
+                navigate("/addStaffDetails", { state: partiresponse.data });
+            }
+        } catch (error) {
+            console.error("Failed to fetch staff member details:", error);
+        }
+    };
+
 
     return (
         <div className="staff-overall-layout">
@@ -74,21 +81,21 @@ function StaffDetailsScreen() {
                         </tr>
                     </thead>
                     <tbody>
-                        {SAMPLE_STAFF.map((staff) => (
-                            <tr key={staff.id}>
-                                <td>{staff.name}</td>
-                                <td>{staff.email}</td>
-                                <td>{staff.phone}</td>
-                                <td>{staff.staffType}</td>
-                                <td>{staff.position}</td>
-                                <td>{staff.section}</td>
+                        {staffList.map((staff) => (
+                            <tr key={staff.staffId}>
+                                <td>{staff.fullName}</td>
+                                <td>{staff.emailAddress}</td>
+                                <td>{staff.phoneNumber}</td>
+                                <td>{staff.staffCategory}</td>
+                                <td>{staff.designation}</td>
+                                <td>{staff.department}</td>
                                 <td>
-                                    <span className={`staff-status-pill ${staff.status.toLowerCase().replace(" ", "-")}`}>
+                                    <span className={`staff-status-pill ${(staff.status ?? "").toLowerCase().replace(/\s+/g, "-")}`}>
                                         {staff.status}
                                     </span>
                                 </td>
                                 <td>
-                                    <button type="button" className="staff-action-btn edit-btn" aria-label={`Edit ${staff.name}`}>
+                                    <button type="button" className="staff-action-btn edit-btn" onClick={() => onPraticularstaff(staff.staffId)} aria-label='Edit'>
                                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                             <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
                                             <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
@@ -97,7 +104,7 @@ function StaffDetailsScreen() {
                                     </button>
                                 </td>
                                 <td>
-                                    <button type="button" className="staff-action-btn delete-btn" aria-label={`Delete ${staff.name}`}>
+                                    <button type="button" className="staff-action-btn delete-btn" aria-label='Delete'>
                                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                             <polyline points="3 6 5 6 21 6" />
                                             <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />

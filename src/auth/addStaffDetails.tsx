@@ -1,5 +1,5 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { API_URL } from '../../component/const.tsx';
 import '../styles/staffDetails.css';
@@ -100,8 +100,15 @@ const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
 
 function AddStaffDetails() {
     const navigate = useNavigate();
+    const { state } = useLocation();
+    const isEditMode = Boolean(state?.staffId);
 
-    const [staffData, setStaffData] = useState<StaffFormData>(INITIAL_FORM_DATA);
+    const [staffData, setStaffData] = useState<StaffFormData>({
+        ...INITIAL_FORM_DATA,
+        ...state,
+        dateOfBirth: state?.dateOfBirth?.split('T')[0] || '',
+        dateOfJoining: state?.dateOfJoining?.split('T')[0] || '',
+    });
     const [submitting, setSubmitting] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
     const [successMessage, setSuccessMessage] = useState('');
@@ -148,9 +155,11 @@ function AddStaffDetails() {
             <div className="add-staff-container">
                 <header className="add-staff-header">
                     <div>
-                        <h1>Add Staff Details</h1>
+                        <h1>{isEditMode ? 'Edit Staff Details' : 'Add Staff Details'}</h1>
                         <p className="add-staff-subtitle">
-                            Enter the faculty or staff member's personal, academic, and emergency contact information.
+                            {isEditMode
+                                ? "Update the faculty or staff member's personal, academic, and emergency contact information."
+                                : "Enter the faculty or staff member's personal, academic, and emergency contact information."}
                         </p>
                     </div>
                     <button
@@ -538,7 +547,9 @@ function AddStaffDetails() {
                             className="btn-primary"
                             disabled={submitting}
                         >
-                            {submitting ? 'Saving...' : 'Save Staff'}
+                            {submitting
+                                ? (isEditMode ? 'Updating...' : 'Saving...')
+                                : (isEditMode ? 'Update Staff' : 'Save Staff')}
                         </button>
                     </div>
                 </form>
