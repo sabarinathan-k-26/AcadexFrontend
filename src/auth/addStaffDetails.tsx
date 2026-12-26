@@ -123,31 +123,62 @@ function AddStaffDetails() {
     };
 
     const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
-        setErrorMessage('');
-        setSuccessMessage('');
-        setSubmitting(true);
 
-        try {
-            const response = await axios.post(`${API_URL}/staff/addStaffDetails`, staffData, {
-                auth: {
-                    username: "joyboy",
-                    password: "joyboy",
-                },
-            });
+        if (isEditMode) {
+            e.preventDefault();
+            setErrorMessage('');
+            setSuccessMessage('');
+            setSubmitting(true);
 
+            try {
+                const response = await axios.put(`${API_URL}/staff/updateStaff/${staffData.staffId}`, staffData, {
+                    auth: {
+                        username: "joyboy",
+                        password: "joyboy",
+                    },
+                });
 
-            if (response.status === 200 || response.status === 201) {
-                setSuccessMessage('Staff member added successfully.');
-                setStaffData(INITIAL_FORM_DATA);
-                navigate('/staffDetails');
+                if (response.status === 200 || response.status === 201) {
+                    setSuccessMessage('Staff member updated successfully.');
+                    setStaffData(INITIAL_FORM_DATA);
+                    navigate('/staffDetails');
+                }
+            } catch (error) {
+                console.error('Failed to update staff details:', error);
+                setErrorMessage('Could not update staff details. Please check the server and try again.');
+            } finally {
+                setSubmitting(false);
             }
-        } catch (error) {
-            console.error('Failed to save staff details:', error);
-            setErrorMessage('Could not save staff details. Please check the server and try again.');
-        } finally {
-            setSubmitting(false);
+
+        } else {
+
+            e.preventDefault();
+            setErrorMessage('');
+            setSuccessMessage('');
+            setSubmitting(true);
+
+            try {
+                const response = await axios.post(`${API_URL}/staff/addStaffDetails`, staffData, {
+                    auth: {
+                        username: "joyboy",
+                        password: "joyboy",
+                    },
+                });
+
+
+                if (response.status === 200 || response.status === 201) {
+                    setSuccessMessage('Staff member added successfully.');
+                    setStaffData(INITIAL_FORM_DATA);
+                    navigate('/staffDetails');
+                }
+            } catch (error) {
+                console.error('Failed to save staff details:', error);
+                setErrorMessage('Could not save staff details. Please check the server and try again.');
+            } finally {
+                setSubmitting(false);
+            }
         }
+
     };
 
     return (

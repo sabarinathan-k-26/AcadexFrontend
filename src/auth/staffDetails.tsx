@@ -57,6 +57,23 @@ function StaffDetailsScreen() {
         }
     };
 
+    const handleDeleteStaff = async (staffId: string) => {
+
+        try {
+            const deleteReps = await axios.delete(`${API_URL}/staff/deleteStaff/${staffId}`, {
+                auth: {
+                    username: "joyboy",
+                    password: "joyboy",
+                },
+            });
+
+            if (deleteReps.status === 200) {
+                fetchStaffDetails();
+            }
+        } catch (error) {
+            console.error("Failed to delete staff member:", error);
+        }
+    };
 
     return (
         <div className="staff-overall-layout">
@@ -104,7 +121,7 @@ function StaffDetailsScreen() {
                                     </button>
                                 </td>
                                 <td>
-                                    <button type="button" className="staff-action-btn delete-btn" aria-label='Delete'>
+                                    <button type="button" className="staff-action-btn delete-btn" onClick={() => { handleDeleteStaff(staff.staffId) }} aria-label='Delete'>
                                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                             <polyline points="3 6 5 6 21 6" />
                                             <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
